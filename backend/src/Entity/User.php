@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'users')]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', columns: ['email'])]
-#[ORM\CheckConstraint(name: 'CHK_USER_STATUS', expression: "status IN ('ACTIVE', 'PENDING', 'SUSPENDED')")]
+#[ORM\CheckConstraint(name: 'chk_user_status', expression: "status IN ('ACTIVE', 'PENDING', 'SUSPENDED')")]
 
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -62,6 +62,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $lastLoginAt = null;
+
+    #[ORM\OneToOne(mappedBy: 'admin', cascade: ['persist', 'remove'])]
+    private ?Shop $adminOfShop = null;
 
     public function __construct()
     {
@@ -276,6 +279,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setLastLoginAt(?\DateTimeImmutable $lastLoginAt): static
     {
         $this->lastLoginAt = $lastLoginAt;
+
+        return $this;
+    }
+
+    public function getAdminOfShop(): ?Shop
+    {
+        return $this->adminOfShop;
+    }
+
+    public function setAdminOfShop(Shop $adminOfShop): static
+    {
+        // set the owning side of the relation if necessary
+        if ($adminOfShop->getAdmin() !== $this) {
+            $adminOfShop->setAdmin($this);
+        }
+
+        $this->adminOfShop = $adminOfShop;
 
         return $this;
     }

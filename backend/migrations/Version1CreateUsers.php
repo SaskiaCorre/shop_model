@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class TableUser extends AbstractMigration
+final class Version1CreateUsers extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -40,7 +40,7 @@ final class TableUser extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_75EA56E0FB7336F0E3BD61CE16BA31DBBF396750 ON messenger_messages (queue_name, available_at, delivered_at, id)');
 
         $this->addSql('ALTER TABLE users 
-            ADD CONSTRAINT CHK_USER_STATUS 
+            ADD CONSTRAINT chk_user_status 
                 CHECK (status IN (
                     \'ACTIVE\', 
                     \'PENDING\', 
