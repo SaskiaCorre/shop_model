@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'users')]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', columns: ['email'])]
-#[ORM\CheckConstraint(name: 'chk_user_status', expression: "status IN ('ACTIVE', 'PENDING', 'SUSPENDED')")]
+#[ORM\Constraint(name: 'chk_user_status', columns: ['status'], expression: "status IN (\'ACTIVE\', \'PENDING\', \'SUSPENDED\')")]
 
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -65,6 +65,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\OneToOne(mappedBy: 'admin', cascade: ['persist', 'remove'])]
     private ?Shop $adminOfShop = null;
+
+    #[ORM\PrePersist]
 
     public function __construct()
     {

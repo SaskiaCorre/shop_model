@@ -10,8 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: 'shops')]
 #[ORM\UniqueConstraint(name: 'uniq_admin_email', columns: ['email'])]
 #[ORM\UniqueConstraint(name: 'uniq_admin', columns: ['admin_id'])]
-#[ORM\Constraint(name: 'shop_admin', columns: ['admin_id'], expression: 'admin_id IS NOT NULL')]
-#[ORM\CheckConstraint(name: 'chk_shop_status', columns: ['status'], expression: "status IN ('IN_FUNCTION', 'MAINTENANCE', 'PERMANENTLY_CLOSED')")]
+#[ORM\Constraint(name: 'chk_shop_admin', columns: ['admin_id'], expression: 'admin_id IS NOT NULL')]
+#[ORM\Constraint(name: 'chk_shop_status', columns: ['status'], expression: "status IN (\'IN_FUNCTION\', \'MAINTENANCE\', \'PERMANENTLY_CLOSED\')")]
 
 class Shop
 {
